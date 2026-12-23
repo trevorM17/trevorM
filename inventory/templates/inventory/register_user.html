@@ -1,0 +1,20 @@
+{% extends "inventory/base.html" %}
+
+{% block content %}
+<h2>Register User</h2>
+{% if messages %}
+  {% for message in messages %}
+    <p>{{ message }}</p>
+  {% endfor %}
+{% endif %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <label for="id_role">Role:</label>
+  <select name="role" id="id_role">
+    <option value="Employee">Employee</option>
+    <option value="Administrator">Administrator</option>
+  </select>
+  <button type="submit">Create account</button>
+</form>
+{% endblock %}
